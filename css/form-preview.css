@@ -1,0 +1,293 @@
+.form-preview .container {
+    max-width: 850px;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+
+.form-preview .header {
+    color: white;
+    padding: 20px 25px;
+    min-height: 70px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 25px;
+    border-bottom: 1px solid #e8e8e8;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.form-preview .header-left {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.form-preview .header-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.form-preview .header-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.form-preview .logo {
+    height: 60px !important;
+    max-width: 200px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+}
+
+.form-preview .logo-placeholder {
+    height: 60px;
+    width: 140px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: white;
+}
+
+.form-preview .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+    letter-spacing: -0.4px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    line-height: 1.2;
+}
+
+.form-preview .header .subtitle {
+    font-size: 14px;
+    margin-top: 3px;
+    opacity: 0.9;
+    color: white;
+    font-weight: 500;
+}
+
+.form-preview .customer-name {
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.form-preview .form-content {
+    padding: 15px;
+}
+
+.form-preview .section {
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.form-preview .section:last-of-type {
+    border-bottom: none;
+}
+
+.form-preview .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f06c09;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #f06c09;
+}
+
+.form-preview .form-group {
+    margin-bottom: 10px;
+}
+
+.form-preview .form-row-2 {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.form-preview .form-row-2 .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.form-preview .form-row-3 {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.form-preview .form-row-3 .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.form-preview .form-row-4 {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.form-preview .form-row-4 .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.form-preview label {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 500;
+    color: #444;
+    font-size: 12px;
+}
+
+.form-preview label .required {
+    color: red;
+    margin-left: 2px;
+}
+
+.form-preview input[type="text"], 
+.form-preview input[type="email"], 
+.form-preview input[type="tel"], 
+.form-preview input[type="date"],
+.form-preview input[type="number"],
+.form-preview textarea, 
+.form-preview select {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.3;
+    transition: all 0.2s ease;
+}
+
+.form-preview input[type="text"], 
+.form-preview input[type="email"], 
+.form-preview input[type="tel"], 
+.form-preview input[type="date"],
+.form-preview input[type="number"],
+.form-preview select {
+    height: 36px;
+}
+
+.form-preview textarea {
+    min-height: 60px;
+    resize: vertical;
+    line-height: 1.4;
+}
+
+.form-preview input:focus,
+.form-preview textarea:focus,
+.form-preview select:focus {
+    outline: none;
+    border-color: #2196f3;
+    box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+}
+
+.form-preview .radio-group,
+.form-preview .checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.form-preview .radio-item,
+.form-preview .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 36px;
+}
+
+.form-preview .radio-item:hover,
+.form-preview .checkbox-item:hover {
+    background: #fff3e0;
+    border-color: #f06c09;
+}
+
+.form-preview .radio-item input[type="radio"],
+.form-preview .checkbox-item input[type="checkbox"] {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #f06c09;
+}
+
+.form-preview .radio-item label,
+.form-preview .checkbox-item label {
+    margin: 0;
+    font-weight: normal;
+    font-size: 13px;
+    cursor: pointer;
+    flex: 1;
+    color: #333;
+}
+
+.form-preview .form-actions {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.form-preview .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.form-preview .btn-primary {
+    background: #f06c09;
+    color: white;
+}
+
+.form-preview .btn-primary:hover {
+    background: #b84d07;
+}
+
+.form-preview .btn-reset {
+    background: #f44336;
+    color: white;
+}
+
+.form-preview .btn-reset:hover {
+    background: #d32f2f;
+}
+
+.form-preview .no-print {
+    display: none;
+}
+
+.form-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+}
+

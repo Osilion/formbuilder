@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Builder</title>
+    <link rel="stylesheet" href="css/builder.css">
+    <link rel="stylesheet" href="css/form-preview.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="builder-container">
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="toolbar-brand">
+                <span class="brand-text">Form Builder</span>
+            </div>
+            <div class="toolbar-center">
+                <input type="text" id="formName" placeholder="Form name..." class="form-name-input">
+            </div>
+            <div class="toolbar-menu">
+                <button class="menu-btn" onclick="newForm()">New Form</button>
+                <button class="menu-btn" onclick="configureHeader()">Header</button>
+                <div class="dropdown">
+                    <button class="menu-btn" onclick="toggleDropdown('templates-dropdown')">
+                        Templates <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="dropdown-menu" id="templates-dropdown">
+                        <a href="#" onclick="event.preventDefault(); saveTemplate(); closeDropdown('templates-dropdown');">Save Template</a>
+                        <a href="#" onclick="event.preventDefault(); loadTemplate(); closeDropdown('templates-dropdown');">Load Template</a>
+                        <a href="#" onclick="event.preventDefault(); showTemplates(); closeDropdown('templates-dropdown');">View All Templates</a>
+                    </div>
+                </div>
+                <button class="menu-btn menu-btn-primary" onclick="exportForm()">Export</button>
+            </div>
+        </div>
+
+        <div class="builder-content">
+            <!-- Left Sidebar - Field Palette -->
+            <div class="sidebar">
+                <!-- Sections Section - Always Visible -->
+                <div class="sidebar-section">
+                    <div class="section-header-compact">
+                        <h3>📑 Sections</h3>
+                        <button class="btn-icon-small" onclick="addSection()" title="Add Section">
+                            <span>➕</span>
+                        </button>
+                    </div>
+                    <div class="sections-list-compact" id="sectionsList">
+                        <p class="empty-state-compact">No sections yet</p>
+                    </div>
+                </div>
+
+                <!-- Field Types Section -->
+                <div class="sidebar-section">
+                    <h3>📋 Field Types</h3>
+                    <p class="section-hint">Drag to add</p>
+                    <div class="field-palette">
+                        <div class="field-item" draggable="true" data-type="text">
+                            <span class="field-icon">📝</span>
+                            <span>Text</span>
+                        </div>
+                        <div class="field-item" draggable="true" data-type="email">
+                            <span class="field-icon">✉️</span>
+                            <span>Email</span>
+                        </div>
+                        <div class="field-item" draggable="true" data-type="tel">
+                            <span class="field-icon">📞</span>
+                            <span>Phone</span>
+                        </div>
+                        <div class="field-item" draggable="true" data-type="date">
+                            <span class="field-icon">📅</span>
+                            <span>Date</span>
+                        </div>
+                        <div class="field-item" draggable="true" data-type="textarea">
+                            <span class="field-icon">📄</span>
+                            <span>Textarea</span>
+                        </div>
+                        <div class="field-item" draggable="true" data-type="select">
+                            <span class="field-icon">▼</span>
+                            <span>Select</span>
+                        </div>
+                        <div class="field-item" draggable="true" data-type="radio-group">
+                            <span class="field-icon">○</span>
+                            <span>Radio</span>
+                        </div>
+                        <div class="field-item" draggable="true" data-type="checkbox-group">
+                            <span class="field-icon">☑</span>
+                            <span>Checkbox</span>
+                        </div>
+                        <div class="field-item" draggable="true" data-type="image">
+                            <span class="field-icon">🖼️</span>
+                            <span>Image</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center - Form Preview -->
+            <div class="preview-area">
+                <div class="preview-header">
+                    <h3>Form Preview</h3>
+                    <div class="preview-actions">
+                        <span class="preview-info" id="previewInfo">Ready</span>
+                    </div>
+                </div>
+                <div id="formPreview" class="form-preview">
+                    <!-- Form will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Right Sidebar - Field Properties -->
+            <div class="properties-panel">
+                <h3>Field Properties</h3>
+                <div id="fieldProperties" class="properties-content">
+                    <p class="placeholder-text">Select a field to edit properties</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Configuration Modal -->
+    <div id="headerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHeaderModal()">&times;</span>
+            <h2>Header Configuration</h2>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>Logo (Base64 or URL)</label>
+                    <input type="file" id="logoFile" accept="image/*" onchange="handleLogoUpload(event)">
+                    <textarea id="logoBase64" placeholder="Or paste base64 string here" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="headerTitle" placeholder="Form Title">
+                </div>
+                <div class="form-group">
+                    <label>Subtitle</label>
+                    <input type="text" id="headerSubtitle" placeholder="Subtitle">
+                </div>
+                <div class="form-group">
+                    <label>Right Section Text</label>
+                    <input type="text" id="headerRight" placeholder="Customer/Company Name">
+                </div>
+                <div class="form-group">
+                    <label>Header Background Color</label>
+                    <input type="color" id="headerBgColor" value="#f06c09">
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary" onclick="applyHeaderConfig()">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Template List Modal -->
+    <div id="templatesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTemplatesModal()">&times;</span>
+            <h2>Saved Templates</h2>
+            <div id="templatesList" class="templates-list">
+                <!-- Templates will be listed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Template Modal -->
+    <div id="loadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLoadModal()">&times;</span>
+            <h2>Load Template</h2>
+            <div class="modal-form">
+                <div class="form-group">
+                    <label>Select Template</label>
+                    <select id="templateSelect">
+                        <option value="">-- Select Template --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Or Upload JSON File</label>
+                    <input type="file" id="jsonFile" accept=".json" onchange="loadFromFile(event)">
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary" onclick="loadSelectedTemplate()">Load</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/field-types.js"></script>
+    <script src="js/drag-drop.js"></script>
+    <script src="js/template-manager.js"></script>
+    <script src="js/form-renderer.js"></script>
+    <script src="js/form-builder.js"></script>
+</body>
+</html>
+
