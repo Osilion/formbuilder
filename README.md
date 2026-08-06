@@ -1,96 +1,69 @@
-# Form Builder
+# SkjemaFri — Gratis skjemabygger
 
-A lightweight, modern form builder for creating forms similar to your existing satema-container, satema-generator, and witron forms.
+Helt gratis nettside for å lage profesjonelle skjemaer. Ingen konto, ingen server, ingen betaling — alt kjører i nettleseren.
 
-## Features
+## Slik fungerer det
 
-- **Drag & Drop Interface**: Drag fields from the palette to add them to your form
-- **Header Configuration**: Customize logo (base64), title, subtitle, and right section
-- **Multiple Field Types**: Text, Email, Phone, Date, Textarea, Select, Radio Groups, Checkbox Groups, Images
-- **Layout Options**: 1, 2, 3, or 4 column layouts
-- **Field Properties**: Edit label, required status, placeholder, and column span
-- **Section Management**: Add and delete sections
-- **Field Reordering**: Move fields up/down or drag to reorder
-- **Template System**: Save, load, and delete form templates (stored in browser localStorage)
-- **Export**: Export forms as standalone HTML files with PDF functionality
-- **Color Customization**: Customize header and section background colors
+1. **Velg mal** — 10 ferdige bransjemaler eller start blankt
+2. **Tilpass innhold** — legg til/fjern felter med live forhåndsvisning
+3. **Utseende** — tittel, undertittel, logo og farge
+4. **Last ned** — én HTML-fil som kan sendes på e-post
 
-## Usage
+Mottakeren åpner filen i nettleseren, fyller ut, og kan:
+- **Laste ned PDF** av det utfylte skjemaet (jsPDF + html2canvas)
+- **Lagre utfylt kopi** (HTML) og sende den tilbake
+- **Bytte språk med flaggene** — alle spørsmål og valg er innbakt på 6 språk
 
-1. Open `index.html` in your web browser
-2. Click "Configure Header" to set up the form header (logo, title, subtitle)
-3. Drag fields from the left palette into the form preview
-4. Click on any field to edit its properties in the right panel
-5. Use layout buttons to set column spans for fields
-6. Click "Add Section" to create new sections
-7. Save your form as a template using "Save Template"
-8. Export as HTML using "Export HTML"
+## Språk
 
-## File Structure
+Norsk · English · Deutsch · Español · Polski · Українська
+
+Eksempel: du sender skjemaet til en polsk kollega. Han fyller ut på polsk, lagrer utfylt kopi og sender tilbake. Du trykker på det norske flagget og leser alt på norsk. Avkrysninger, ja/nei og nedtrekksvalg oversettes fullt ut; fritekst beholder språket det ble skrevet på.
+
+## Maler
+
+| Mal | Innhold |
+|---|---|
+| 📷 Sluttdokumentasjon | Utført arbeid, kontrollspørsmål, bildeopplasting |
+| 🔧 Montasjekontroll | Sjekkliste med ja/nei-punkter og avviksbilder |
+| ⚠️ SJA — Sikker jobbanalyse | Farer, tiltak, verneutstyr |
+| 🛒 Innkjøpsskjema | Bestiller, varer, prioritet, godkjenning |
+| 📦 Bestillingsskjema | Kundeinfo, bestilling, levering |
+| 🦺 HMS-registrering | Personell, HMS-kort, sikkerhetskurs |
+| 🚨 Avviksmelding | Type, alvorlighet, tiltak, bilder |
+| ⏱️ Timeliste | Timer per dag, overtid, attestering |
+| 🔍 Vernerunde | Sjekkpunkter, funn, bilder |
+| 🏗️ Befaringsrapport | Observasjoner, tilstand, tiltak, bilder |
+
+## Felttyper
+
+Tekst, e-post, telefon, dato, tall, langt svar, nedtrekksliste, ett valg (radio), flere valg (avkrysning), ja/nei, bildeopplasting, personliste (legg til flere personer), signaturer (flere rader med håndtegnet signatur), infotekst.
+
+- **Personliste**: mottakeren klikker «+ Legg til person» og får så mange rader (navn + firma/rolle) som trengs. Brukes for deltakere i SJA og vernerunde.
+- **Signaturer**: flere signaturrader med navn, dato og håndtegnet signatur (mus eller finger). Signaturene blir med i PDF-en og i lagrede utfylte kopier.
+
+## Filstruktur
 
 ```
 form-builder/
-├── index.html              # Main builder interface
-├── css/
-│   ├── builder.css        # Builder styles
-│   └── form-preview.css   # Preview styles
+├── index.html        # Appen (landing + wizard)
+├── skjema.html       # Lenke-viser: renderer et skjema fra URL-fragmentet
+├── css/app.css       # Stiler for byggeren
 └── js/
-    ├── form-builder.js     # Main builder logic
-    ├── field-types.js      # Field type definitions
-    ├── drag-drop.js        # Drag and drop handling
-    ├── template-manager.js # Template save/load/delete
-    └── form-renderer.js    # Form rendering and export
+    ├── i18n.js       # UI-strenger og runtime-strenger på 6 språk + SVG-flagg
+    ├── templates.js  # 10 maler, ferdig oversatt til 6 språk
+    ├── exporter.js   # Genererer den frittstående HTML-filen (inkl. runtime) + lenkekoding
+    └── wizard.js     # Wizard-logikken i byggeren
 ```
 
-## How to Use
+## Deling som lenke (best for mobil/iPhone)
 
-### Creating a Form
+I steg 4 kan skjemaet også deles som **lenke** («Kopier lenke til skjemaet»). Hele skjemadefinisjonen deflate-komprimeres inn i URL-fragmentet (`skjema.html#z=…`, typisk 2–4 kB), så ingen server eller database trengs. Mottakeren åpner lenken rett i Safari/Chrome på telefonen — ingen fil, ingen JavaScript-sperre som ved HTML-vedlegg på iPhone. Krever at siden er publisert på internett (f.eks. GitHub Pages) for at lenken skal virke for andre.
 
-1. Start by configuring the header
-2. Add sections as needed
-3. Drag fields into sections
-4. Configure each field's properties
-5. Save as template or export as HTML
+## Teknisk
 
-### Field Types
-
-- **Text Input**: Single-line text field
-- **Email**: Email validation
-- **Phone**: Phone number field
-- **Date**: Date picker
-- **Textarea**: Multi-line text
-- **Select**: Dropdown menu
-- **Radio Group**: Multiple radio buttons (single selection)
-- **Checkbox Group**: Multiple checkboxes (multiple selections)
-- **Image**: Display image with base64 or URL
-
-### Templates
-
-Templates are saved in browser localStorage. You can:
-- Save templates for reuse
-- Load existing templates
-- Export templates as JSON files
-- Import templates from JSON files
-- Delete templates
-
-### Export
-
-Exported HTML files include:
-- Complete form structure
-- PDF generation functionality
-- Reset button with confirmation
-- All styling and scripts embedded
-
-## Browser Compatibility
-
-Works in all modern browsers that support:
-- HTML5 Drag and Drop API
-- localStorage
-- ES6 JavaScript features
-
-## Notes
-
-- Templates are stored in browser localStorage (browser-specific)
-- Logo images should be base64 encoded or use a URL
-- Exported forms are standalone and can be used independently
-
+- Eksportfilen er 100 % frittstående: skjemadefinisjon (alle 6 språk), utfylt tilstand og runtime er innbakt. Kun PDF-bibliotekene hentes fra CDN når man laster ned PDF.
+- «Lagre utfylt» serialiserer svarene inn i en kopi av HTML-filen — den kan gjenåpnes, redigeres videre og oversettes.
+- Bilder skaleres ned til maks 1400 px og lagres som JPEG-dataURL-er i filen.
+- Utkast i byggeren autolagres i localStorage.
+- Kjør lokalt: en hvilken som helst statisk server, f.eks. `npx serve form-builder`.

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skjema</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body { font-family: Arial, Helvetica, sans-serif; background: #f0f0f0; }
+        iframe { display: block; width: 100%; height: 100%; border: none; }
+        .err { max-width: 480px; margin: 80px auto; background: #fff; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+        .err h2 { font-size: 19px; margin-bottom: 10px; }
+        .err p { font-size: 14px; color: #666; line-height: 1.5; }
+    </style>
+</head>
+<body>
+    <iframe id="vf" style="display:none"></iframe>
+    <div class="err" id="err" style="display:none">
+        <h2>⚠️ Fant ikke skjemaet / Form not found</h2>
+        <p>Lenken er ufullstendig eller ødelagt — be avsenderen sende den på nytt.<br>
+           The link is incomplete or broken — ask the sender to share it again.</p>
+    </div>
+    <script src="js/i18n.js"></script>
+    <script src="js/exporter.js"></script>
+    <script>
+        (async function () {
+            try {
+                const def = await hashToDef(location.hash.slice(1));
+                if (!def || !def.sections) throw new Error('empty');
+                document.title = pick(def.title, def.defaultLang) || 'Skjema';
+                const vf = document.getElementById('vf');
+                vf.srcdoc = buildExportHTML(def);
+                vf.style.display = 'block';
+            } catch (e) {
+                document.getElementById('err').style.display = 'block';
+            }
+        })();
+    </script>
+</body>
+</html>
