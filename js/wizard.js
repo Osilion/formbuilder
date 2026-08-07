@@ -115,10 +115,12 @@ function renderWizard() {
     else body = downloadHtml();
 
     const showPreview = step === 1 || step === 2;
+    const showPalette = step === 1;
     $('#app').innerHTML = `
         <div class="wiz">
             <div class="wbar">${bar}</div>
-            <div class="wlayout ${showPreview ? 'two-pane' : ''}">
+            <div class="wlayout ${showPalette ? 'three-pane' : (showPreview ? 'two-pane' : '')}">
+                ${showPalette ? `<div class="wpalette">${paletteHtml()}</div>` : ''}
                 <div class="wmain">${body}
                     <div class="wnav">
                         <button class="btn-nav back" id="wback">← ${ui('back')}</button>
@@ -128,6 +130,11 @@ function renderWizard() {
                 ${showPreview ? `<div class="wpreview"><div class="pv-label">👁 ${ui('livePreview')}</div><iframe id="pv"></iframe></div>` : ''}
             </div>
         </div>`;
+    if (showPalette) {
+        document.querySelectorAll('[data-pal]').forEach(b => {
+            b.onclick = () => addFieldFromPalette(b.getAttribute('data-pal'));
+        });
+    }
 
     document.querySelectorAll('[data-goto]').forEach(el => {
         el.onclick = () => { step = parseInt(el.getAttribute('data-goto'), 10); renderApp(); };
@@ -154,11 +161,56 @@ function refreshPreview(now) {
 const FIELD_TYPES = ['text', 'email', 'tel', 'date', 'number', 'textarea', 'select', 'radio', 'checkbox', 'yesno', 'photos', 'persons', 'signatures', 'info'];
 const FT_KEY = { text: 'ftText', email: 'ftEmail', tel: 'ftTel', date: 'ftDate', number: 'ftNumber', textarea: 'ftTextarea', select: 'ftSelect', radio: 'ftRadio', checkbox: 'ftCheckbox', yesno: 'ftYesno', photos: 'ftPhotos', persons: 'ftPersons', signatures: 'ftSignatures', info: 'ftInfo' };
 const HAS_OPTIONS = { select: 1, radio: 1, checkbox: 1 };
+const FULL_SPAN = { info: 1, photos: 1, textarea: 1, persons: 1, signatures: 1 };
+
+// Palett i venstre sidebar — klikk på en type for å legge den til
+const FT_ICON = { text: '📝', email: '✉️', tel: '📞', date: '📅', number: '🔢', textarea: '📄', select: '▼', radio: '⦿', checkbox: '☑', yesno: '✅', photos: '📷', persons: '👥', signatures: '✍️', info: 'ℹ️' };
+const PALETTE_CATS = [
+    { key: 'catInput',  types: ['text', 'textarea', 'number', 'email', 'tel', 'date'] },
+    { key: 'catChoice', types: ['select', 'radio', 'checkbox', 'yesno'] },
+    { key: 'catMedia',  types: ['photos'] },
+    { key: 'catPeople', types: ['persons', 'signatures'] },
+    { key: 'catLayout', types: ['info'] }
+];
+let activeSec = 0;
+
+function paletteHtml() {
+    let h = `<div class="pal-hint">💡 ${ui('paletteHint')}</div>`;
+    PALETTE_CATS.forEach(cat => {
+        h += `<div class="pal-cat">${ui(cat.key)}</div><div class="pal-items">`;
+        cat.types.forEach(t => {
+            h += `<button class="pal-item" data-pal="${t}"><span class="pal-icon">${FT_ICON[t]}</span><span>${ui(FT_KEY[t])}</span></button>`;
+        });
+        h += `</div>`;
+    });
+    return h;
+}
+
+function newFieldOfType(type) {
+    const f = { id: newId('f'), type, label: { '*': '' }, required: false, span: FULL_SPAN[type] ? 3 : 1 };
+    if (HAS_OPTIONS[type]) f.options = [{ '*': '' }];
+    return f;
+}
+
+function addFieldFromPalette(type) {
+    if (!def.sections.length) {
+        def.sections.push({ id: newId('s'), title: { '*': '' }, fields: [] });
+    }
+    if (activeSec >= def.sections.length) activeSec = def.sections.length - 1;
+    const sec = def.sections[activeSec];
+    sec.fields.push(newFieldOfType(type));
+    renderApp();
+    // Fokuser etiketten på det nye feltet
+    const key = activeSec + ':' + (sec.fields.length - 1);
+    const inp = document.querySelector(`[data-flabel="${key}"]`);
+    if (inp) { inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus(); }
+}
 
 function editorHtml() {
     let h = `<h2>2 · ${ui('step2')}</h2><p class="hint">${ui('translationsHint')}</p>`;
+    if (activeSec >= def.sections.length) activeSec = Math.max(0, def.sections.length - 1);
     def.sections.forEach((s, si) => {
-        h += `<div class="ed-section" data-sec="${si}">
+        h += `<div class="ed-section${si === activeSec ? ' active' : ''}" data-sec="${si}">
             <div class="ed-sec-head">
                 <input class="ed-sec-title" data-sectitle="${si}" value="${escAttr(getLabel(s.title))}" placeholder="${ui('sectionTitle')}">
                 <div class="ed-tools">
@@ -219,6 +271,17 @@ function fld(key) {
 
 function bindEditor() {
     const rerender = () => { renderApp(); };
+    // Klikk i en seksjon gjør den aktiv — palettklikk legger felter der
+    document.querySelectorAll('.ed-section').forEach(el => {
+        el.addEventListener('click', () => {
+            const si = +el.getAttribute('data-sec');
+            if (si !== activeSec) {
+                activeSec = si;
+                document.querySelectorAll('.ed-section').forEach(s =>
+                    s.classList.toggle('active', +s.getAttribute('data-sec') === activeSec));
+            }
+        }, true);
+    });
     document.querySelectorAll('[data-sectitle]').forEach(el => {
         el.oninput = () => { setLabel(def.sections[+el.getAttribute('data-sectitle')].title, el.value); save(); refreshPreview(); };
     });
